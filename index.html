@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende o Complemento Oblíquo - 3.º Ciclo</title>
+    <style>
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            /* RGB versions */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+
+            /* Background colors */
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+
+            /* Semantic colors */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+
+            /* Custom colors for complements */
+            --color-cd: #3B82F6; /* Azul para CD */
+            --color-ci: #10B981; /* Verde para CI */
+            --color-co: #F59E0B; /* Laranja para CO */
+            --color-co-light: rgba(245, 158, 11, 0.1);
+
+            /* Typography */
+            --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+
+            /* Spacing */
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+
+            /* Border radius */
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 300ms;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-surface);
+            padding: var(--space-24) 0;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-32);
+        }
+
+        .header h1 {
+            text-align: center;
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: var(--space-8);
+        }
+
+        .header p {
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-lg);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-32);
+            overflow-x: auto;
+            padding: var(--space-4);
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: 2px solid var(--color-border);
+            color: var(--color-text);
+            padding: var(--space-12) var(--space-20);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            transition: all var(--duration-fast) ease;
+            white-space: nowrap;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .nav-tab:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Content sections */
+        .content-section {
+            display: none;
+            animation: fadeIn var(--duration-normal) ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .card h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-16);
+            color: var(--color-primary);
+        }
+
+        .card h3 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+
+        /* Complement colors */
+        .complement-cd {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-cd);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-base);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .complement-ci {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-ci);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-base);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .complement-co {
+            background: var(--color-co-light);
+            color: var(--color-co);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-base);
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: var(--space-12) var(--space-24);
+            background: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-fast) ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(var(--color-brown-600-rgb), 0.2);
+        }
+
+        .btn-success {
+            background: var(--color-ci);
+        }
+
+        .btn-danger {
+            background: var(--color-red-400);
+        }
+
+        .btn-large {
+            padding: var(--space-16) var(--space-32);
+            font-size: var(--font-size-lg);
+        }
+
+        /* Exercise containers */
+        .exercise-container {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+            border: 2px solid var(--color-co);
+        }
+
+        .question {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-20);
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+            margin-bottom: var(--space-20);
+        }
+
+        .option {
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            cursor: pointer;
+            transition: all var(--duration-fast) ease;
+            font-size: var(--font-size-base);
+        }
+
+        .option:hover {
+            border-color: var(--color-primary);
+            background: var(--color-bg-1);
+            transform: translateX(4px);
+        }
+
+        .option.selected {
+            border-color: var(--color-primary);
+            background: var(--color-bg-1);
+        }
+
+        .option.correct {
+            border-color: var(--color-ci);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--color-red-400);
+            background: rgba(255, 84, 89, 0.1);
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: var(--space-16);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .feedback.correct {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-ci);
+            border: 1px solid var(--color-ci);
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 84, 89, 0.1);
+            color: var(--color-red-400);
+            border: 1px solid var(--color-red-400);
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: var(--color-secondary);
+            border-radius: var(--radius-base);
+            height: 8px;
+            margin-bottom: var(--space-24);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--color-co);
+            height: 100%;
+            width: 0%;
+            transition: width var(--duration-normal) ease;
+        }
+
+        /* Score display */
+        .score-display {
+            background: var(--color-bg-3);
+            border-radius: var(--radius-lg);
+            padding: var(--space-16);
+            text-align: center;
+            margin-bottom: var(--space-24);
+            border: 2px solid var(--color-ci);
+        }
+
+        .score-number {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-ci);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--space-12);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            transition: border-color var(--duration-fast) ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* Search */
+        .search-container {
+            margin-bottom: var(--space-24);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-16);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-lg);
+            background: var(--color-surface);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* Verb categories */
+        .verb-category {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-bottom: var(--space-24);
+            border-left: 4px solid var(--color-co);
+        }
+
+        .verb-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-16);
+        }
+
+        .verb-item {
+            background: var(--color-bg-2);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .verb-name {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-co);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-4);
+        }
+
+        .verb-prep {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            margin-bottom: var(--space-8);
+        }
+
+        .verb-example {
+            font-style: italic;
+            color: var(--color-text);
+        }
+
+        /* Examples */
+        .example-box {
+            background: var(--color-bg-1);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--space-16);
+            margin: var(--space-16) 0;
+            border-radius: 0 var(--radius-base) var(--radius-base) 0;
+        }
+
+        /* Comparison table */
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+        }
+
+        .comparison-item {
+            padding: var(--space-20);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .comparison-cd {
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid var(--color-cd);
+        }
+
+        .comparison-ci {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--color-ci);
+        }
+
+        .comparison-co {
+            background: var(--color-co-light);
+            border: 2px solid var(--color-co);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+                gap: var(--space-8);
+            }
+
+            .nav-tab {
+                min-width: auto;
+            }
+
+            .container {
+                padding: 0 var(--space-12);
+            }
+
+            .header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .card {
+                padding: var(--space-16);
+            }
+
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+
+            .verb-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .bounce {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🎯 Complemento Oblíquo</h1>
+            <p>Aprende a identificar o Complemento Oblíquo de forma fácil e divertida!</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('teoria')">
+                📚 Teoria
+            </button>
+            <button class="nav-tab" onclick="showSection('verbos')">
+                📝 Verbos
+            </button>
+            <button class="nav-tab" onclick="showSection('identificacao')">
+                🔍 Identificação
+            </button>
+            <button class="nav-tab" onclick="showSection('distincao')">
+                ⚖️ Distinção
+            </button>
+            <button class="nav-tab" onclick="showSection('construcao')">
+                🏗️ Construção
+            </button>
+            <button class="nav-tab" onclick="showSection('teste')">
+                🏆 Teste Final
+            </button>
+        </nav>
+
+        <!-- TEORIA Section -->
+        <section id="teoria" class="content-section active">
+            <div class="card">
+                <h2>O que é o Complemento Oblíquo?</h2>
+                
+                <div class="example-box">
+                    <h3>🎯 Definição</h3>
+                    <p><strong>O Complemento Oblíquo (CO)</strong> é um complemento <strong>exigido pelo verbo</strong> que completa o seu sentido. Sem ele, a frase fica incompleta ou não faz sentido.</p>
+                </div>
+
+                <h3>✨ Características Principais</h3>
+                <ul style="margin: var(--space-16) 0; padding-left: var(--space-24);">
+                    <li><strong>É obrigatório:</strong> o verbo exige a sua presença</li>
+                    <li><strong>Pode ser:</strong> Grupo Preposicional OU Grupo Adverbial</li>
+                    <li><strong>NÃO pode ser substituído</strong> por "lhe" ou "lhes"</li>
+                    <li><strong>Responde a perguntas como:</strong> "onde?", "de quê?", "como?", "por onde?"</li>
+                </ul>
+
+                <h3>📋 Tipos de Complemento Oblíquo</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-item comparison-co">
+                        <h4>Grupo Preposicional</h4>
+                        <p><strong>Preposição + Nome/Pronome</strong></p>
+                        <div class="example-box">
+                            "Moro <span class="complement-co">em Lisboa</span>."<br>
+                            "Gosto <span class="complement-co">de chocolate</span>."
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item comparison-co">
+                        <h4>Grupo Adverbial</h4>
+                        <p><strong>Advérbio de lugar/modo</strong></p>
+                        <div class="example-box">
+                            "Moro <span class="complement-co">aqui</span>."<br>
+                            "Comportou-se <span class="complement-co">bem</span>."
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🔍 Como identificar o CO?</h3>
+                
+                <div class="card" style="background: var(--color-co-light); border: 2px solid var(--color-co);">
+                    <h4>Teste 1: Pergunta ao Verbo</h4>
+                    <p>Faz perguntas como: <strong>"onde?"</strong>, <strong>"de quê?"</strong>, <strong>"como?"</strong>, <strong>"por onde?"</strong></p>
+                    <div class="example-box">
+                        "O João mora em Braga." → <strong>Onde</strong> mora o João? <span class="complement-co">Em Braga</span>
+                    </div>
+                    
+                    <h4>Teste 2: Substituição por "lhe"</h4>
+                    <p>Se <strong>NÃO conseguires</strong> substituir por "lhe", é CO!</p>
+                    <div class="example-box">
+                        "Gosto de futebol." → *"Gosto-lhe" ❌ (não funciona!)<br>
+                        Logo, "de futebol" é <span class="complement-co">Complemento Oblíquo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🆚 Diferenças entre CD, CI e CO</h2>
+                
+                <div class="comparison-table">
+                    <div class="comparison-item comparison-cd">
+                        <h4>Complemento Direto (CD)</h4>
+                        <ul style="text-align: left; margin-top: var(--space-12);">
+                            <li><strong>Pergunta:</strong> "o quê?", "quem?"</li>
+                            <li><strong>Substituição:</strong> "o", "a", "os", "as"</li>
+                            <li><strong>Exemplo:</strong> "Li <span class="complement-cd">o livro</span>."</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-item comparison-ci">
+                        <h4>Complemento Indireto (CI)</h4>
+                        <ul style="text-align: left; margin-top: var(--space-12);">
+                            <li><strong>Pergunta:</strong> "a quem?", "para quem?"</li>
+                            <li><strong>Substituição:</strong> "lhe", "lhes"</li>
+                            <li><strong>Exemplo:</strong> "Dei flores <span class="complement-ci">à mãe</span>."</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-item comparison-co">
+                        <h4>Complemento Oblíquo (CO)</h4>
+                        <ul style="text-align: left; margin-top: var(--space-12);">
+                            <li><strong>Pergunta:</strong> "onde?", "de quê?", "como?"</li>
+                            <li><strong>Substituição:</strong> ❌ NÃO substitui por "lhe"</li>
+                            <li><strong>Exemplo:</strong> "Moro <span class="complement-co">no Porto</span>."</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>🎯 Exemplo Comparativo</h4>
+                    <p><strong>"O Pedro deu um presente à irmã na escola."</strong></p>
+                    <ul style="margin-top: var(--space-12);">
+                        <li>"<span class="complement-cd">um presente</span>" = CD (Deu <strong>o quê?</strong>)</li>
+                        <li>"<span class="complement-ci">à irmã</span>" = CI (Deu <strong>a quem?</strong> → "Deu-lhe")</li>
+                        <li>"<span class="complement-co">na escola</span>" = CO (Deu <strong>onde?</strong> → não substitui por "lhe")</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERBOS Section -->
+        <section id="verbos" class="content-section">
+            <div class="card">
+                <h2>📝 Lista de Verbos que Selecionam CO</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="verbSearch" placeholder="🔍 Pesquisar verbo..." oninput="filterVerbs()">
+                </div>
+
+                <div id="verbCategories">
+                    <div class="verb-category" data-category="localizacao">
+                        <h3>📍 Verbos de Localização</h3>
+                        <p>Verbos que indicam onde algo ou alguém se encontra.</p>
+                        <div class="verb-list" id="verbos-localizacao">
+                            <!-- Será preenchido pelo JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="verb-category" data-category="movimento">
+                        <h3>🚶 Verbos de Movimento</h3>
+                        <p>Verbos que indicam deslocação ou direção.</p>
+                        <div class="verb-list" id="verbos-movimento">
+                            <!-- Será preenchido pelo JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="verb-category" data-category="preposicao">
+                        <h3>🔗 Verbos com Preposição Obrigatória</h3>
+                        <p>Verbos que exigem sempre uma preposição específica.</p>
+                        <div class="verb-list" id="verbos-preposicao">
+                            <!-- Será preenchido pelo JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IDENTIFICAÇÃO Section -->
+        <section id="identificacao" class="content-section">
+            <div class="card">
+                <h2>🔍 Exercício 1: Identificação do CO</h2>
+                <p>Identifica o <span class="complement-co">Complemento Oblíquo</span> em cada frase.</p>
+                
+                <div class="score-display">
+                    <div>Pontuação: <span class="score-number" id="identScore">0</span> / <span id="identTotal">10</span></div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="identProgress"></div>
+                </div>
+
+                <div class="exercise-container">
+                    <div class="question" id="identQuestion">Carregando pergunta...</div>
+                    <div class="options" id="identOptions">
+                        <!-- Será preenchido pelo JavaScript -->
+                    </div>
+                    <div id="identFeedback"></div>
+                    <button class="btn btn-large" id="identNext" onclick="nextIdentQuestion()" style="display:none;">Próxima Pergunta</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISTINÇÃO Section -->
+        <section id="distincao" class="content-section">
+            <div class="card">
+                <h2>⚖️ Exercício 2: CD vs CI vs CO</h2>
+                <p>Identifica a função sintática do constituinte sublinhado.</p>
+                
+                <div class="score-display">
+                    <div>Pontuação: <span class="score-number" id="distScore">0</span> / <span id="distTotal">10</span></div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="distProgress"></div>
+                </div>
+
+                <div class="exercise-container">
+                    <div class="question" id="distQuestion">Carregando pergunta...</div>
+                    <div class="options" id="distOptions">
+                        <!-- Será preenchido pelo JavaScript -->
+                    </div>
+                    <div id="distFeedback"></div>
+                    <button class="btn btn-large" id="distNext" onclick="nextDistQuestion()" style="display:none;">Próxima Pergunta</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONSTRUÇÃO Section -->
+        <section id="construcao" class="content-section">
+            <div class="card">
+                <h2>🏗️ Exercício 3: Construção de Frases</h2>
+                <p>Completa a frase com um <span class="complement-co">Complemento Oblíquo</span> adequado.</p>
+                
+                <div class="score-display">
+                    <div>Pontuação: <span class="score-number" id="constrScore">0</span> / <span id="constrTotal">8</span></div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="constrProgress"></div>
+                </div>
+
+                <div class="exercise-container">
+                    <div class="question" id="constrQuestion">Carregando pergunta...</div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="constrInput" placeholder="Escreve o complemento oblíquo...">
+                    </div>
+                    <button class="btn btn-large" onclick="checkConstruction()">Verificar Resposta</button>
+                    <div id="constrFeedback"></div>
+                    <button class="btn btn-large" id="constrNext" onclick="nextConstrQuestion()" style="display:none;">Próxima Pergunta</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTE FINAL Section -->
+        <section id="teste" class="content-section">
+            <div class="card">
+                <h2>🏆 Teste Final</h2>
+                <p>Questionário completo para testar os teus conhecimentos sobre o Complemento Oblíquo.</p>
+                
+                <div class="score-display" id="finalScoreDisplay" style="display:none;">
+                    <div>Resultado Final: <span class="score-number" id="finalScore">0</span>%</div>
+                    <div id="finalFeedback"></div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="testeProgress"></div>
+                </div>
+
+                <div class="exercise-container" id="testeContainer">
+                    <div class="question" id="testeQuestion">Carregando pergunta...</div>
+                    <div class="options" id="testeOptions">
+                        <!-- Será preenchido pelo JavaScript -->
+                    </div>
+                    <div id="testeFeedback"></div>
+                    <button class="btn btn-large" id="testeNext" onclick="nextTesteQuestion()" style="display:none;">Próxima Pergunta</button>
+                </div>
+                
+                <div style="text-align: center; margin-top: var(--space-24);">
+                    <button class="btn btn-large" id="startTest" onclick="startFinalTest()">Iniciar Teste Final</button>
+                    <button class="btn btn-secondary btn-large" id="restartTest" onclick="restartFinalTest()" style="display:none; margin-left: var(--space-16);">Repetir Teste</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Data structures
+        const verbosData = {
+            localizacao: [
+                { verbo: "morar", preposicao: "em", exemplo: "Eu moro em Lisboa." },
+                { verbo: "viver", preposicao: "em", exemplo: "Eles vivem no Porto." },
+                { verbo: "habitar", preposicao: "em", exemplo: "A família habita em Coimbra." },
+                { verbo: "situar-se", preposicao: "em", exemplo: "A escola situa-se no centro." },
+                { verbo: "ficar", preposicao: "em", exemplo: "O museu fica na Baixa." },
+                { verbo: "estar", preposicao: "em", exemplo: "Estou em casa." }
+            ],
+            movimento: [
+                { verbo: "ir", preposicao: "a/para", exemplo: "Vou ao cinema." },
+                { verbo: "vir", preposicao: "de", exemplo: "Venho da escola." },
+                { verbo: "chegar", preposicao: "a", exemplo: "Chegámos a Paris." },
+                { verbo: "partir", preposicao: "para/de", exemplo: "Parto para Londres amanhã." },
+                { verbo: "dirigir-se", preposicao: "a/para", exemplo: "Dirigi-me ao balcão." },
+                { verbo: "voltar", preposicao: "a/de", exemplo: "Voltei de Espanha ontem." },
+                { verbo: "sair", preposicao: "de", exemplo: "Saio de casa às 8h." },
+                { verbo: "entrar", preposicao: "em", exemplo: "Entrei na sala." }
+            ],
+            preposicao: [
+                { verbo: "gostar", preposicao: "de", exemplo: "Gosto de chocolate." },
+                { verbo: "precisar", preposicao: "de", exemplo: "Preciso de ajuda." },
+                { verbo: "necessitar", preposicao: "de", exemplo: "Necessito de tempo." },
+                { verbo: "concordar", preposicao: "com", exemplo: "Concordo com a tua opinião." },
+                { verbo: "discordar", preposicao: "de", exemplo: "Discordo dessa ideia." },
+                { verbo: "confiar", preposicao: "em", exemplo: "Confio em ti." },
+                { verbo: "participar", preposicao: "em", exemplo: "Participei no torneio." },
+                { verbo: "interessar-se", preposicao: "por", exemplo: "Interesso-me por música." },
+                { verbo: "candidatar-se", preposicao: "a", exemplo: "Candidatei-me a delegado." },
+                { verbo: "opor-se", preposicao: "a", exemplo: "Oponho-me a essa decisão." },
+                { verbo: "enamorar-se", preposicao: "de", exemplo: "Enamorou-se da colega." },
+                { verbo: "esquecer-se", preposicao: "de", exemplo: "Esqueci-me dos livros." },
+                { verbo: "lembrar-se", preposicao: "de", exemplo: "Lembro-me do concerto." },
+                { verbo: "apaixonar-se", preposicao: "por", exemplo: "Apaixonou-se por ela." },
+                { verbo: "contentar-se", preposicao: "com", exemplo: "Contento-me com pouco." },
+                { verbo: "concentrar-se", preposicao: "em", exemplo: "Concentro-me no estudo." },
+                { verbo: "insistir", preposicao: "em", exemplo: "Insisto neste ponto." },
+                { verbo: "persistir", preposicao: "em", exemplo: "Persisto no meu objetivo." },
+                { verbo: "desistir", preposicao: "de", exemplo: "Não desistas dos teus sonhos." },
+                { verbo: "abdicar", preposicao: "de", exemplo: "Abdico dos meus privilégios." },
+                { verbo: "ocupar-se", preposicao: "de", exemplo: "Ocupo-me das crianças." },
+                { verbo: "enveredar", preposicao: "por", exemplo: "Enveredou por um curso artístico." },
+                { verbo: "aspirar", preposicao: "a", exemplo: "Aspiro a uma carreira médica." },
+                { verbo: "assistir", preposicao: "a", exemplo: "Assisti ao jogo." }
+            ]
+        };
+
+        const frasesIdentificacao = [
+            {
+                frase: "O João mora em Braga.",
+                opcoes: ["O João", "mora", "em Braga"],
+                correta: 2,
+                explicacao: "'Em Braga' é o complemento oblíquo porque responde à pergunta 'Onde mora o João?' e não pode ser substituído por 'lhe'."
+            },
+            {
+                frase: "Gosto muito de futebol.",
+                opcoes: ["Gosto", "muito", "de futebol"],
+                correta: 2,
+                explicacao: "'De futebol' é CO porque o verbo gostar exige a preposição 'de'. Pergunta: 'Gosto de quê?'"
+            },
+            {
+                frase: "A Rita foi ao Porto ontem.",
+                opcoes: ["A Rita", "ao Porto", "ontem"],
+                correta: 1,
+                explicacao: "'Ao Porto' é CO. Pergunta: 'Para onde foi a Rita?'. Não pode ser substituído por 'lhe'."
+            },
+            {
+                frase: "Todos participaram na atividade escolar.",
+                opcoes: ["Todos", "participaram", "na atividade escolar"],
+                correta: 2,
+                explicacao: "'Na atividade escolar' é CO. O verbo participar exige preposição. Pergunta: 'Participaram em quê?'"
+            },
+            {
+                frase: "Preciso de mais tempo para estudar.",
+                opcoes: ["Preciso", "de mais tempo", "para estudar"],
+                correta: 1,
+                explicacao: "'De mais tempo' é CO porque o verbo precisar seleciona preposição 'de'. Não posso dizer *'Preciso-lhe'."
+            },
+            {
+                frase: "Os alunos concordaram com a professora.",
+                opcoes: ["Os alunos", "concordaram", "com a professora"],
+                correta: 2,
+                explicacao: "'Com a professora' é CO. O verbo concordar exige 'com'. Pergunta: 'Concordaram com quem?'"
+            },
+            {
+                frase: "A Maria chegou a casa cansada.",
+                opcoes: ["A Maria", "a casa", "cansada"],
+                correta: 1,
+                explicacao: "'A casa' é CO porque responde à pergunta 'Onde chegou?' e é exigido pelo verbo chegar."
+            },
+            {
+                frase: "O Pedro interessa-se por tecnologia.",
+                opcoes: ["O Pedro", "interessa-se", "por tecnologia"],
+                correta: 2,
+                explicacao: "'Por tecnologia' é CO. O verbo interessar-se exige 'por'. Pergunta: 'Interessa-se por quê?'"
+            },
+            {
+                frase: "Confio plenamente em ti.",
+                opcoes: ["Confio", "plenamente", "em ti"],
+                correta: 2,
+                explicacao: "'Em ti' é CO. O verbo confiar exige preposição 'em'. Não posso dizer *'Confio-te plenamente'."
+            },
+            {
+                frase: "O gato subiu à árvore rapidamente.",
+                opcoes: ["O gato", "à árvore", "rapidamente"],
+                correta: 1,
+                explicacao: "'À árvore' é CO. Responde à pergunta 'Para onde subiu o gato?'. É exigido pelo verbo."
+            },
+            {
+                frase: "Ela desistiu do projeto no último minuto.",
+                opcoes: ["Ela", "do projeto", "no último minuto"],
+                correta: 1,
+                explicacao: "'Do projeto' é CO. O verbo desistir exige 'de'. Pergunta: 'Desistiu de quê?'"
+            },
+            {
+                frase: "Os jovens candidataram-se ao cargo.",
+                opcoes: ["Os jovens", "candidataram-se", "ao cargo"],
+                correta: 2,
+                explicacao: "'Ao cargo' é CO. O verbo candidatar-se exige preposição 'a'. Pergunta: 'Candidataram-se a quê?'"
+            }
+        ];
+
+        const frasesDistincao = [
+            {
+                frase: "A Ana deu um presente à mãe.",
+                sublinhado: "um presente",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 0,
+                explicacao: "'Um presente' é Complemento Direto. Pergunta: 'Deu o quê?'. Pode ser substituído por 'o': 'A Ana deu-o à mãe'."
+            },
+            {
+                frase: "A Ana deu um presente à mãe.",
+                sublinhado: "à mãe",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 1,
+                explicacao: "'À mãe' é Complemento Indireto. Pergunta: 'A quem deu?'. Pode ser substituído por 'lhe': 'A Ana deu-lhe um presente'."
+            },
+            {
+                frase: "O Rui foi ao ginásio.",
+                sublinhado: "ao ginásio",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 2,
+                explicacao: "'Ao ginásio' é Complemento Oblíquo. Pergunta: 'Para onde foi?'. NÃO pode ser substituído por 'lhe': *'O Rui foi-lhe'."
+            },
+            {
+                frase: "Eles viram o filme no cinema.",
+                sublinhado: "o filme",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 0,
+                explicacao: "'O filme' é CD. Pergunta: 'Viram o quê?'. Substituição: 'Eles viram-no no cinema'."
+            },
+            {
+                frase: "O professor explicou a matéria aos alunos.",
+                sublinhado: "aos alunos",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 1,
+                explicacao: "'Aos alunos' é CI. Pergunta: 'A quem explicou?'. Substituição: 'O professor explicou-lhes a matéria'."
+            },
+            {
+                frase: "Gosto imenso de gelado.",
+                sublinhado: "de gelado",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 2,
+                explicacao: "'De gelado' é CO. O verbo gostar exige 'de'. NÃO pode ser substituído: *'Gosto-lhe' ou *'Gosto-o'."
+            },
+            {
+                frase: "A turma ofereceu flores à diretora.",
+                sublinhado: "flores",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 0,
+                explicacao: "'Flores' é CD. Pergunta: 'Ofereceu o quê?'. Substituição: 'A turma ofereceu-as à diretora'."
+            },
+            {
+                frase: "O Daniel mora longe da escola.",
+                sublinhado: "longe",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 2,
+                explicacao: "'Longe' é CO (grupo adverbial). Responde à pergunta 'Onde mora?' e é exigido pelo verbo morar."
+            },
+            {
+                frase: "Eles venderam a casa aos vizinhos.",
+                sublinhado: "a casa",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 0,
+                explicacao: "'A casa' é CD. Pergunta: 'Venderam o quê?'. Substituição: 'Eles venderam-na aos vizinhos'."
+            },
+            {
+                frase: "A Sara candidatou-se ao cargo.",
+                sublinhado: "ao cargo",
+                opcoes: ["Complemento Direto", "Complemento Indireto", "Complemento Oblíquo"],
+                correta: 2,
+                explicacao: "'Ao cargo' é CO. O verbo candidatar-se exige preposição. NÃO pode ser: *'A Sara candidatou-se-lhe'."
+            }
+        ];
+
+        const exerciciosConstrucao = [
+            {
+                verbo: "morar",
+                inicioFrase: "A minha avó mora",
+                sugestoes: ["em Vila Real", "no Algarve", "aqui perto", "longe da cidade"]
+            },
+            {
+                verbo: "gostar",
+                inicioFrase: "Eu gosto",
+                sugestoes: ["de videojogos", "de música pop", "de ler", "de desporto"]
+            },
+            {
+                verbo: "ir",
+                inicioFrase: "Amanhã vou",
+                sugestoes: ["ao cinema", "para a praia", "a Lisboa", "à biblioteca"]
+            },
+            {
+                verbo: "precisar",
+                inicioFrase: "Nós precisamos",
+                sugestoes: ["de ajuda", "de mais tempo", "de estudar", "de descanso"]
+            },
+            {
+                verbo: "participar",
+                inicioFrase: "Eles participaram",
+                sugestoes: ["no torneio", "na competição", "no projeto", "nas olimpíadas"]
+            },
+            {
+                verbo: "concordar",
+                inicioFrase: "Concordo",
+                sugestoes: ["com essa opinião", "contigo", "com o professor", "com a ideia"]
+            },
+            {
+                verbo: "vir",
+                inicioFrase: "Vim",
+                sugestoes: ["de autocarro", "do Porto", "da escola", "de lá"]
+            },
+            {
+                verbo: "interessar-se",
+                inicioFrase: "A Joana interessa-se",
+                sugestoes: ["por ciência", "por arte", "por literatura", "por história"]
+            }
+        ];
+
+        // Game state
+        let currentSection = 'teoria';
+        let identCurrentQuestion = 0;
+        let identScore = 0;
+        let distCurrentQuestion = 0;
+        let distScore = 0;
+        let constrCurrentQuestion = 0;
+        let constrScore = 0;
+        let testeCurrentQuestion = 0;
+        let testeScore = 0;
+        let testeQuestions = [];
+        let testeStarted = false;
+
+        // Navigation
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+            
+            // Add active class to selected tab
+            event.target.classList.add('active');
+            
+            currentSection = section;
+            
+            // Initialize section if needed
+            if (section === 'verbos') {
+                loadVerbs();
+            } else if (section === 'identificacao') {
+                initIdentification();
+            } else if (section === 'distincao') {
+                initDistinction();
+            } else if (section === 'construcao') {
+                initConstruction();
+            } else if (section === 'teste') {
+                initFinalTest();
+            }
+        }
+
+        // Load verb categories
+        function loadVerbs() {
+            Object.keys(verbosData).forEach(category => {
+                const container = document.getElementById(`verbos-${category}`);
+                if (container && container.children.length === 0) {
+                    verbosData[category].forEach(verb => {
+                        const verbItem = document.createElement('div');
+                        verbItem.className = 'verb-item';
+                        verbItem.innerHTML = `
+                            <div class="verb-name">${verb.verbo}</div>
+                            <div class="verb-prep">Preposição: <strong>${verb.preposicao}</strong></div>
+                            <div class="verb-example">"${verb.exemplo}"</div>
+                        `;
+                        container.appendChild(verbItem);
+                    });
+                }
+            });
+        }
+
+        // Filter verbs by search
+        function filterVerbs() {
+            const searchTerm = document.getElementById('verbSearch').value.toLowerCase();
+            const categories = document.querySelectorAll('.verb-category');
+            
+            categories.forEach(category => {
+                let hasVisibleItems = false;
+                const verbItems = category.querySelectorAll('.verb-item');
+                
+                verbItems.forEach(item => {
+                    const verbName = item.querySelector('.verb-name').textContent.toLowerCase();
+                    const verbExample = item.querySelector('.verb-example').textContent.toLowerCase();
+                    
+                    if (verbName.includes(searchTerm) || verbExample.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        hasVisibleItems = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                category.style.display = hasVisibleItems ? 'block' : 'none';
+            });
+        }
+
+        // Initialize identification exercise
+        function initIdentification() {
+            identCurrentQuestion = 0;
+            identScore = 0;
+            updateIdentScore();
+            showIdentQuestion();
+        }
+
+        function showIdentQuestion() {
+            if (identCurrentQuestion >= frasesIdentificacao.length) {
+                showIdentComplete();
+                return;
+            }
+            
+            const question = frasesIdentificacao[identCurrentQuestion];
+            document.getElementById('identQuestion').innerHTML = `
+                <strong>Frase ${identCurrentQuestion + 1}:</strong><br>
+                "${question.frase}"<br><br>
+                Qual é o <span class="complement-co">Complemento Oblíquo</span> desta frase?
+            `;
+            
+            const optionsContainer = document.getElementById('identOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.opcoes.forEach((opcao, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                optionEl.textContent = opcao;
+                optionEl.onclick = () => checkIdentAnswer(index);
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            document.getElementById('identFeedback').innerHTML = '';
+            document.getElementById('identNext').style.display = 'none';
+            updateIdentProgress();
+        }
+
+        function checkIdentAnswer(selectedIndex) {
+            const question = frasesIdentificacao[identCurrentQuestion];
+            const options = document.querySelectorAll('#identOptions .option');
+            const feedbackEl = document.getElementById('identFeedback');
+            
+            // Disable all options
+            options.forEach((option, index) => {
+                option.onclick = null;
+                if (index === question.correta) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedIndex === question.correta) {
+                identScore++;
+                feedbackEl.innerHTML = `
+                    <div class="feedback correct">
+                        ✅ <strong>Correto!</strong><br>
+                        ${question.explicacao}
+                    </div>
+                `;
+                options[selectedIndex].classList.add('bounce');
+            } else {
+                feedbackEl.innerHTML = `
+                    <div class="feedback incorrect">
+                        ❌ <strong>Incorreto!</strong><br>
+                        ${question.explicacao}
+                    </div>
+                `;
+                options[selectedIndex].classList.add('shake');
+            }
+            
+            updateIdentScore();
+            document.getElementById('identNext').style.display = 'block';
+        }
+
+        function nextIdentQuestion() {
+            identCurrentQuestion++;
+            showIdentQuestion();
+        }
+
+        function updateIdentScore() {
+            document.getElementById('identScore').textContent = identScore;
+            document.getElementById('identTotal').textContent = frasesIdentificacao.length;
+        }
+
+        function updateIdentProgress() {
+            const progress = (identCurrentQuestion / frasesIdentificacao.length) * 100;
+            document.getElementById('identProgress').style.width = progress + '%';
+        }
+
+        function showIdentComplete() {
+            const percentage = Math.round((identScore / frasesIdentificacao.length) * 100);
+            document.getElementById('identQuestion').innerHTML = `
+                <div style="text-align: center;">
+                    <h3>🎉 Exercício Concluído!</h3>
+                    <div class="score-display">
+                        <div class="score-number">${percentage}%</div>
+                        <p>${getScoreMessage(percentage)}</p>
+                    </div>
+                    <button class="btn btn-large" onclick="initIdentification()">Repetir Exercício</button>
+                </div>
+            `;
+            document.getElementById('identOptions').innerHTML = '';
+            document.getElementById('identFeedback').innerHTML = '';
+            document.getElementById('identNext').style.display = 'none';
+        }
+
+        // Initialize distinction exercise
+        function initDistinction() {
+            distCurrentQuestion = 0;
+            distScore = 0;
+            updateDistScore();
+            showDistQuestion();
+        }
+
+        function showDistQuestion() {
+            if (distCurrentQuestion >= frasesDistincao.length) {
+                showDistComplete();
+                return;
+            }
+            
+            const question = frasesDistincao[distCurrentQuestion];
+            const fraseWithHighlight = question.frase.replace(
+                question.sublinhado, 
+                `<u style="text-decoration: underline; font-weight: bold;">${question.sublinhado}</u>`
+            );
+            
+            document.getElementById('distQuestion').innerHTML = `
+                <strong>Frase ${distCurrentQuestion + 1}:</strong><br>
+                "${fraseWithHighlight}"<br><br>
+                Qual é a função sintática do constituinte sublinhado?
+            `;
+            
+            const optionsContainer = document.getElementById('distOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.opcoes.forEach((opcao, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                optionEl.textContent = opcao;
+                optionEl.onclick = () => checkDistAnswer(index);
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            document.getElementById('distFeedback').innerHTML = '';
+            document.getElementById('distNext').style.display = 'none';
+            updateDistProgress();
+        }
+
+        function checkDistAnswer(selectedIndex) {
+            const question = frasesDistincao[distCurrentQuestion];
+            const options = document.querySelectorAll('#distOptions .option');
+            const feedbackEl = document.getElementById('distFeedback');
+            
+            // Disable all options
+            options.forEach((option, index) => {
+                option.onclick = null;
+                if (index === question.correta) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedIndex === question.correta) {
+                distScore++;
+                feedbackEl.innerHTML = `
+                    <div class="feedback correct">
+                        ✅ <strong>Correto!</strong><br>
+                        ${question.explicacao}
+                    </div>
+                `;
+                options[selectedIndex].classList.add('bounce');
+            } else {
+                feedbackEl.innerHTML = `
+                    <div class="feedback incorrect">
+                        ❌ <strong>Incorreto!</strong><br>
+                        ${question.explicacao}
+                    </div>
+                `;
+                options[selectedIndex].classList.add('shake');
+            }
+            
+            updateDistScore();
+            document.getElementById('distNext').style.display = 'block';
+        }
+
+        function nextDistQuestion() {
+            distCurrentQuestion++;
+            showDistQuestion();
+        }
+
+        function updateDistScore() {
+            document.getElementById('distScore').textContent = distScore;
+            document.getElementById('distTotal').textContent = frasesDistincao.length;
+        }
+
+        function updateDistProgress() {
+            const progress = (distCurrentQuestion / frasesDistincao.length) * 100;
+            document.getElementById('distProgress').style.width = progress + '%';
+        }
+
+        function showDistComplete() {
+            const percentage = Math.round((distScore / frasesDistincao.length) * 100);
+            document.getElementById('distQuestion').innerHTML = `
+                <div style="text-align: center;">
+                    <h3>🎉 Exercício Concluído!</h3>
+                    <div class="score-display">
+                        <div class="score-number">${percentage}%</div>
+                        <p>${getScoreMessage(percentage)}</p>
+                    </div>
+                    <button class="btn btn-large" onclick="initDistinction()">Repetir Exercício</button>
+                </div>
+            `;
+            document.getElementById('distOptions').innerHTML = '';
+            document.getElementById('distFeedback').innerHTML = '';
+            document.getElementById('distNext').style.display = 'none';
+        }
+
+        // Initialize construction exercise
+        function initConstruction() {
+            constrCurrentQuestion = 0;
+            constrScore = 0;
+            updateConstrScore();
+            showConstrQuestion();
+        }
+
+        function showConstrQuestion() {
+            if (constrCurrentQuestion >= exerciciosConstrucao.length) {
+                showConstrComplete();
+                return;
+            }
+            
+            const question = exerciciosConstrucao[constrCurrentQuestion];
+            document.getElementById('constrQuestion').innerHTML = `
+                <strong>Exercício ${constrCurrentQuestion + 1}:</strong><br>
+                Completa a frase com um <span class="complement-co">Complemento Oblíquo</span> adequado:<br><br>
+                <strong>"${question.inicioFrase} ___________"</strong>
+            `;
+            
+            document.getElementById('constrInput').value = '';
+            document.getElementById('constrInput').focus();
+            document.getElementById('constrFeedback').innerHTML = '';
+            document.getElementById('constrNext').style.display = 'none';
+            updateConstrProgress();
+        }
+
+        function checkConstruction() {
+            const question = exerciciosConstrucao[constrCurrentQuestion];
+            const input = document.getElementById('constrInput').value.trim();
+            const feedbackEl = document.getElementById('constrFeedback');
+            
+            if (!input) {
+                feedbackEl.innerHTML = `
+                    <div class="feedback incorrect">
+                        ⚠️ <strong>Por favor, escreve uma resposta!</strong>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Simple validation: check if it contains preposition or is an adverb
+            const hasValidCO = checkValidCO(input, question.verbo);
+            
+            if (hasValidCO) {
+                constrScore++;
+                feedbackEl.innerHTML = `
+                    <div class="feedback correct">
+                        ✅ <strong>Muito bem!</strong><br>
+                        "${question.inicioFrase} <strong>${input}</strong>" está correto!<br><br>
+                        <strong>Outras possibilidades:</strong><br>
+                        ${question.sugestoes.map(s => `• ${question.inicioFrase} <strong>${s}</strong>`).join('<br>')}
+                    </div>
+                `;
+                document.getElementById('constrInput').style.borderColor = 'var(--color-ci)';
+            } else {
+                feedbackEl.innerHTML = `
+                    <div class="feedback incorrect">
+                        ❌ <strong>Tenta novamente!</strong><br>
+                        Lembra-te: o complemento oblíquo deve conter uma preposição ou ser um advérbio.<br><br>
+                        <strong>Sugestões:</strong><br>
+                        ${question.sugestoes.map(s => `• ${question.inicioFrase} <strong>${s}</strong>`).join('<br>')}
+                    </div>
+                `;
+                document.getElementById('constrInput').style.borderColor = 'var(--color-red-400)';
+            }
+            
+            updateConstrScore();
+            document.getElementById('constrNext').style.display = 'block';
+        }
+
+        function checkValidCO(input, verbo) {
+            const inputLower = input.toLowerCase();
+            
+            // Common prepositions
+            const prepositions = ['em', 'de', 'a', 'com', 'por', 'para', 'sobre', 'entre', 'sem', 'até', 'desde'];
+            
+            // Common adverbs of place and manner
+            const adverbs = ['aqui', 'ali', 'lá', 'cá', 'aí', 'longe', 'perto', 'bem', 'mal', 'assim', 'devagar', 'depressa'];
+            
+            // Check if starts with preposition
+            const startsWithPrep = prepositions.some(prep => inputLower.startsWith(prep + ' ') || inputLower === prep);
+            
+            // Check if is an adverb
+            const isAdverb = adverbs.some(adv => inputLower.includes(adv));
+            
+            // Check if contains contractions like "do", "da", "no", "na", "ao", "à"
+            const hasContraction = /\b(do|da|dos|das|no|na|nos|nas|ao|à|aos|às)\b/.test(inputLower);
+            
+            return startsWithPrep || isAdverb || hasContraction;
+        }
+
+        function nextConstrQuestion() {
+            constrCurrentQuestion++;
+            showConstrQuestion();
+        }
+
+        function updateConstrScore() {
+            document.getElementById('constrScore').textContent = constrScore;
+            document.getElementById('constrTotal').textContent = exerciciosConstrucao.length;
+        }
+
+        function updateConstrProgress() {
+            const progress = (constrCurrentQuestion / exerciciosConstrucao.length) * 100;
+            document.getElementById('constrProgress').style.width = progress + '%';
+        }
+
+        function showConstrComplete() {
+            const percentage = Math.round((constrScore / exerciciosConstrucao.length) * 100);
+            document.getElementById('constrQuestion').innerHTML = `
+                <div style="text-align: center;">
+                    <h3>🎉 Exercício Concluído!</h3>
+                    <div class="score-display">
+                        <div class="score-number">${percentage}%</div>
+                        <p>${getScoreMessage(percentage)}</p>
+                    </div>
+                    <button class="btn btn-large" onclick="initConstruction()">Repetir Exercício</button>
+                </div>
+            `;
+            document.getElementById('constrInput').style.display = 'none';
+            document.getElementById('constrFeedback').innerHTML = '';
+            document.getElementById('constrNext').style.display = 'none';
+        }
+
+        // Final test functions
+        function initFinalTest() {
+            testeStarted = false;
+            document.getElementById('testeContainer').style.display = 'block';
+            document.getElementById('finalScoreDisplay').style.display = 'none';
+            document.getElementById('startTest').style.display = 'block';
+            document.getElementById('restartTest').style.display = 'none';
+            document.getElementById('testeQuestion').textContent = 'Clica no botão abaixo para iniciar o teste final!';
+            document.getElementById('testeOptions').innerHTML = '';
+            document.getElementById('testeFeedback').innerHTML = '';
+            document.getElementById('testeNext').style.display = 'none';
+            document.getElementById('testeProgress').style.width = '0%';
+        }
+
+        function startFinalTest() {
+            testeStarted = true;
+            testeCurrentQuestion = 0;
+            testeScore = 0;
+            
+            // Mix questions from all exercises
+            testeQuestions = [
+                ...frasesIdentificacao.slice(0, 5).map(q => ({...q, type: 'identification'})),
+                ...frasesDistincao.slice(0, 5).map(q => ({...q, type: 'distinction'})),
+                ...createTheoryQuestions().slice(0, 5)
+            ];
+            
+            // Shuffle questions
+            testeQuestions = shuffleArray(testeQuestions);
+            
+            document.getElementById('startTest').style.display = 'none';
+            showTesteQuestion();
+        }
+
+        function createTheoryQuestions() {
+            return [
+                {
+                    type: 'theory',
+                    pergunta: 'O que NÃO pode ser um Complemento Oblíquo?',
+                    opcoes: ['Grupo Preposicional', 'Grupo Adverbial', 'Pronome pessoal "lhe"'],
+                    correta: 2,
+                    explicacao: 'O CO nunca pode ser substituído por "lhe" - essa é uma característica distintiva.'
+                },
+                {
+                    type: 'theory',
+                    pergunta: 'Qual pergunta NÃO se faz para identificar o CO?',
+                    opcoes: ['"Onde?"', '"A quem?"', '"De quê?"'],
+                    correta: 1,
+                    explicacao: '"A quem?" é pergunta para o Complemento Indireto, não para o Oblíquo.'
+                },
+                {
+                    type: 'theory',
+                    pergunta: 'O verbo "gostar" seleciona que tipo de complemento?',
+                    opcoes: ['Complemento Direto', 'Complemento Indireto', 'Complemento Oblíquo'],
+                    correta: 2,
+                    explicacao: 'O verbo "gostar" exige sempre a preposição "de", por isso seleciona Complemento Oblíquo.'
+                },
+                {
+                    type: 'theory',
+                    pergunta: 'Qual destas é uma característica do CO?',
+                    opcoes: ['É sempre opcional', 'Pode ser substituído por "o/a"', 'É exigido pelo verbo'],
+                    correta: 2,
+                    explicacao: 'O Complemento Oblíquo é sempre exigido pelo verbo - sem ele, a frase fica incompleta.'
+                },
+                {
+                    type: 'theory',
+                    pergunta: 'Na frase "Moro aqui", qual é o CO?',
+                    opcoes: ['"Moro"', '"aqui"', 'Não há CO'],
+                    correta: 1,
+                    explicacao: '"Aqui" é um advérbio de lugar que funciona como Complemento Oblíquo do verbo "morar".'
+                }
+            ];
+        }
+
+        function showTesteQuestion() {
+            if (testeCurrentQuestion >= testeQuestions.length) {
+                showTesteComplete();
+                return;
+            }
+            
+            const question = testeQuestions[testeCurrentQuestion];
+            let questionHTML = '';
+            
+            if (question.type === 'identification') {
+                questionHTML = `
+                    <strong>Pergunta ${testeCurrentQuestion + 1}:</strong><br>
+                    "${question.frase}"<br><br>
+                    Qual é o <span class="complement-co">Complemento Oblíquo</span> desta frase?
+                `;
+            } else if (question.type === 'distinction') {
+                const fraseWithHighlight = question.frase.replace(
+                    question.sublinhado, 
+                    `<u style="text-decoration: underline; font-weight: bold;">${question.sublinhado}</u>`
+                );
+                questionHTML = `
+                    <strong>Pergunta ${testeCurrentQuestion + 1}:</strong><br>
+                    "${fraseWithHighlight}"<br><br>
+                    Qual é a função sintática do constituinte sublinhado?
+                `;
+            } else if (question.type === 'theory') {
+                questionHTML = `
+                    <strong>Pergunta ${testeCurrentQuestion + 1}:</strong><br>
+                    ${question.pergunta}
+                `;
+            }
+            
+            document.getElementById('testeQuestion').innerHTML = questionHTML;
+            
+            const optionsContainer = document.getElementById('testeOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.opcoes.forEach((opcao, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                optionEl.textContent = opcao;
+                optionEl.onclick = () => checkTesteAnswer(index);
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            document.getElementById('testeFeedback').innerHTML = '';
+            document.getElementById('testeNext').style.display = 'none';
+            updateTesteProgress();
+        }
+
+        function checkTesteAnswer(selectedIndex) {
+            const question = testeQuestions[testeCurrentQuestion];
+            const options = document.querySelectorAll('#testeOptions .option');
+            const feedbackEl = document.getElementById('testeFeedback');
+            
+            // Disable all options
+            options.forEach((option, index) => {
+                option.onclick = null;
+                if (index === question.correta) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedIndex === question.correta) {
+                testeScore++;
+                feedbackEl.innerHTML = `
+                    <div class="feedback correct">
+                        ✅ <strong>Correto!</strong><br>
+                        ${question.explicacao}
+                    </div>
+                `;
+                options[selectedIndex].classList.add('bounce');
+            } else {
+                feedbackEl.innerHTML = `
+                    <div class="feedback incorrect">
+                        ❌ <strong>Incorreto!</strong><br>
+                        ${question.explicacao}
+                    </div>
+                `;
+                options[selectedIndex].classList.add('shake');
+            }
+            
+            document.getElementById('testeNext').style.display = 'block';
+        }
+
+        function nextTesteQuestion() {
+            testeCurrentQuestion++;
+            showTesteQuestion();
+        }
+
+        function updateTesteProgress() {
+            const progress = (testeCurrentQuestion / testeQuestions.length) * 100;
+            document.getElementById('testeProgress').style.width = progress + '%';
+        }
+
+        function showTesteComplete() {
+            const percentage = Math.round((testeScore / testeQuestions.length) * 100);
+            
+            document.getElementById('testeContainer').style.display = 'none';
+            document.getElementById('finalScoreDisplay').style.display = 'block';
+            document.getElementById('finalScore').textContent = percentage;
+            document.getElementById('finalFeedback').innerHTML = getFinalTestMessage(percentage);
+            document.getElementById('restartTest').style.display = 'inline-block';
+        }
+
+        function restartFinalTest() {
+            initFinalTest();
+        }
+
+        // Utility functions
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function getScoreMessage(percentage) {
+            if (percentage >= 90) return "🌟 Excelente! Dominaste o Complemento Oblíquo!";
+            if (percentage >= 70) return "👍 Muito bem! Já percebes bem o conceito!";
+            if (percentage >= 50) return "📚 Bom trabalho! Continua a praticar!";
+            return "💪 Não desistas! Revê a teoria e tenta novamente!";
+        }
+
+        function getFinalTestMessage(percentage) {
+            if (percentage >= 90) return "<p>🏆 <strong>Parabéns!</strong> És um verdadeiro especialista no Complemento Oblíquo!</p>";
+            if (percentage >= 75) return "<p>🌟 <strong>Muito bem!</strong> Tens um bom domínio da matéria!</p>";
+            if (percentage >= 60) return "<p>👍 <strong>Bom trabalho!</strong> Continua a praticar para melhorar ainda mais!</p>";
+            if (percentage >= 40) return "<p>📖 <strong>Precisas de mais prática.</strong> Revê a teoria e os exemplos!</p>";
+            return "<p>💪 <strong>Não desanimes!</strong> Estuda a teoria com atenção e volta a tentar!</p>";
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVerbs();
+            initIdentification();
+        });
+
+        // Allow Enter key in construction input
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && currentSection === 'construcao') {
+                checkConstruction();
+            }
+        });
+    </script>
+</body>
+</html>
